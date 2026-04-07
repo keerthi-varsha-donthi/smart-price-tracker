@@ -1,13 +1,14 @@
 {
-    "currencySymbol": "€",
-    "decimalSeparator": ",",
-    "products": [
-        {
-            "siteName": "Example",
-            "productName": "Product",
-            "productQuantity": 0,
-            "productURL": "https://www.example.com/product",
-            "cssSelector": "example-price-selector"
-        }
-    ]
+  "currencySymbol": "₹",
+  "decimalSeparator": ".",
+  "products": [
+    {
+      "siteName": "Amazon",
+      "productName": "Sample Product",
+      "productQuantity": "1 unit",
+      "productURL": "https://www.example.com/product",
+      "cssSelector": "example-price-selector",
+      "targetPrice": 500
+    }
+  ]
 }
