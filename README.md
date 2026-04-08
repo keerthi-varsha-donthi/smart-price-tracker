@@ -1,16 +1,17 @@
 # Smart Price Tracker
 
-A customizable web-based price tracking application that monitors product prices and stores historical data for analysis. This project helps users track price fluctuations and make better purchasing decisions.
+A Node.js-based web scraping application that monitors product prices from e-commerce websites, stores historical data, and sends automated email alerts when prices drop below a defined threshold.
 
 ---
 
 ## 🚀 Features
 
 * Track product prices from online stores
-* Store price history in CSV format
-* Easy configuration for different products
-* Lightweight and simple to use
-* Scalable for tracking multiple items
+* Store price history in CSV format for analysis
+* Configurable input for multiple products
+* **Price alert system based on user-defined thresholds**
+* **Email notifications using Nodemailer**
+* Lightweight and scalable architecture
 
 ---
 
@@ -18,16 +19,17 @@ A customizable web-based price tracking application that monitors product prices
 
 * Node.js
 * Puppeteer
+* Nodemailer
 * JavaScript
 
 ---
 
 ## ⚙️ How It Works
 
-1. User provides product details in a configuration file
-2. The application scrapes the product page using Puppeteer
-3. Extracted price data is stored in a CSV file
-4. Users can analyze trends over time
+1. User provides product details and target price in a configuration file
+2. Puppeteer scrapes the product page and extracts price information
+3. Price data is stored in CSV format for tracking trends
+4. If price drops below threshold → **email alert is triggered**
 
 ---
 
@@ -35,7 +37,8 @@ A customizable web-based price tracking application that monitors product prices
 
 * `input/` → Configuration files
 * `output/` → Stored price history
-* `index.js` → Main script
+* `functions/` → Scraping and email logic
+* `index.js` → Main execution script
 
 ---
 
@@ -47,10 +50,10 @@ A customizable web-based price tracking application that monitors product prices
    npm install
    ```
 
-2. Configure product details in:
+2. Configure product and email details in:
 
    ```bash
-   input/config.json
+   input/settings.json
    ```
 
 3. Run the application:
@@ -61,10 +64,20 @@ A customizable web-based price tracking application that monitors product prices
 
 ---
 
+## 🔐 Email Configuration
+
+To enable email alerts:
+
+* Use a Gmail account
+* Generate an **App Password** (not your normal password)
+* Add credentials in `settings.json`
+
+---
+
 ## 🔮 Future Improvements
 
-* Add real-time price alerts
-* Build a frontend dashboard
+* Add frontend dashboard (React)
+* Visualize price trends using graphs
 * Support multiple e-commerce platforms
 * Add database integration
 
@@ -76,3 +89,6 @@ Developed and customized by **Keerthi Varsha**
 
 ---
 
+## ⚠️ Disclaimer
+
+This project is inspired by open-source implementations and has been extended with additional features such as price alerts and email notifications.
