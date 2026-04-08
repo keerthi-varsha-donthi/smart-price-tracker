@@ -1,18 +1,20 @@
 // Smart Price Tracker - Main Script
 
+const { sendEmail } = require('./functions/sendEmail');
+
 // Import required modules
 const fs = require('fs');
 const { getPrice } = require('./functions/getPrice');
+
+// Ensure output folder exists
+if (!fs.existsSync('./output')) {
+  fs.mkdirSync('./output');
+}
 
 // Load configuration file
 const config = require('./input/settings.json');
 
 console.log("🚀 Smart Price Tracker Started...\n");
-
-// Generate timestamp
-const now = new Date();
-const formattedDate = now.toLocaleDateString();
-const formattedTime = now.toLocaleTimeString();
 
 // Loop through all tracked products
 for (let i = 0; i < config.products.length; i++) {
@@ -21,17 +23,43 @@ for (let i = 0; i < config.products.length; i++) {
   const productName = item.productName;
   const siteName = item.siteName;
   const quantity = item.productQuantity;
+  const targetPrice = item.targetPrice;
 
   console.log(`🔍 Tracking product: ${productName}`);
 
   // Fetch price using helper function
   getPrice(config, i).then(currentPrice => {
 
+    // Generate timestamp
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString();
+    const formattedTime = now.toLocaleTimeString();
+
     console.log(`💰 Current Price: ${currentPrice}`);
-    console.log(`⏱️ Checked at: ${formattedDate} ${formattedTime}\n`);
+    console.log(`⏱️ Checked at: ${formattedDate} ${formattedTime}`);
+
+    // ✅ Convert price string → number (VERY IMPORTANT)
+    let numericPrice;
+
+    if (typeof currentPrice === "string") {
+      numericPrice = parseFloat(currentPrice.replace(/[₹,]/g, ""));
+    } else {
+      numericPrice = currentPrice;
+    }
+
+    // 🔔 PRICE ALERT FEATURE
+    if (targetPrice && numericPrice <= targetPrice) {
+      console.log("🚨 PRICE ALERT!");
+      console.log(`🔥 ${productName} is below target price (${targetPrice})`);
+
+      // Send email alert
+      sendEmail(config, productName, numericPrice, targetPrice);
+    }
+
+    console.log("");
 
     // Prepare CSV data line
-    const logEntry = `${formattedDate} ${formattedTime},${siteName},${quantity},${currentPrice}\n`;
+    const logEntry = `${formattedDate} ${formattedTime},${siteName},${quantity},${numericPrice}\n`;
 
     // Save data into CSV file
     fs.appendFile(

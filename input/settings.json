@@ -1,13 +1,18 @@
 {
   "currencySymbol": "₹",
   "decimalSeparator": ".",
+  "email": {
+    "sender": "keerthi.varsha.donthi@gmail.com",
+    "password": "sgzgbmnfxfkpoaol",
+    "receiver": "dkeerthivarsha@gmail.com"
+  },
   "products": [
     {
       "siteName": "Amazon",
-      "productName": "Sample Product",
+      "productName": "Laptop",
       "productQuantity": "1 unit",
-      "productURL": "https://www.example.com/product",
-      "cssSelector": "example-price-selector",
+      "productURL": "https://www.amazon.in/HP-i3-1315U-Anti-Glare-Micro-Edge-fd0573TU/dp/B0F4R3GFMQ",
+      "cssSelector": ".a-price .a-offscreen",
       "targetPrice": 500
     }
   ]
