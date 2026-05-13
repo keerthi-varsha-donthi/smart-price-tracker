@@ -26,6 +26,6 @@
   "homepage": "https://github.com/IronKyle38/price-tracker#readme",
   "dependencies": {
     "nodemailer": "^8.0.5",
-    "puppeteer": "24.37.5"
+    "puppeteer": "24.43.1"
   }
 }
